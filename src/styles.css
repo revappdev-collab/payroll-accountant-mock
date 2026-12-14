@@ -1,0 +1,102 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  /* Corner sizes and colours from the Payroll Accountant 1804 website */
+  --radius-lg: 7px;
+  --radius-xl: 15px;
+  --radius-2xl: 20px;
+  --color-navy: #081935;
+  --color-navy-2: #113c60;
+  --color-red: #e5262a;
+  --color-red-deep: #962934;
+  --color-red-tint: #fbe9ea;
+  --color-cyan: #31c1eb;
+  --color-cyan-deep: #0f5f88;
+  --color-cyan-tint: #e2f3fa;
+
+  --color-ok: #17714d;
+  --color-ok-tint: #e2f3ea;
+  --color-warn: #8a5800;
+  --color-warn-tint: #fdf1d8;
+
+  --color-ground: #f1f5f9;
+  --color-paper: #ffffff;
+  --color-fill: #e8eef5;
+  --color-line: #d7e0ea;
+  --color-ink: #0b1d36;
+  --color-soft: #54657b;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-deep);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* The website sets headings in Good Times, a licensed font. Michroma is the closest free match;
+   to switch, add the licensed file and put its name first here. It is wide, so it runs smaller. */
+.wide {
+  font-family: "Michroma", var(--font-sans);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size-adjust: 0.45;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0.022em currentColor;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The logo's two-tone bar with a rising, slanted top. */
+.bar {
+  clip-path: polygon(0 9px, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, var(--bar-a) 0 38%, var(--bar-b) 38% 100%);
+  transition: height 0.3s ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.sheet-up {
+  animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up {
+    animation: none;
+  }
+  .bar {
+    transition: none;
+  }
+}
