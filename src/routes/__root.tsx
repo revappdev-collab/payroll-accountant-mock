@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -21,12 +20,13 @@ function NotFoundComponent() {
         <h1 className="wide text-7xl font-extrabold text-red">404</h1>
         <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
         <div className="mt-6">
-          <Link
-            to="/"
+          <a
+            href="/"
+            target="_top"
             className="inline-flex items-center justify-center rounded-lg bg-red px-5 py-2.5 text-sm font-semibold text-white"
           >
             Go home
-          </Link>
+          </a>
         </div>
       </div>
     </div>
@@ -51,7 +51,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           >
             Try again
           </button>
-          <a href="/" className="rounded-lg border bg-paper px-5 py-2.5 text-sm font-semibold">
+          <a
+            href="/"
+            target="_top"
+            className="rounded-lg border bg-paper px-5 py-2.5 text-sm font-semibold"
+          >
             Go home
           </a>
         </div>
@@ -68,8 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Payroll Accountant 1804 | Book an appointment" },
       {
         name: "description",
-        content:
-          "Interactive mockup of appointment booking for Payroll Accountant 1804: client app, accountant app, office dashboard and website booking page.",
+        content: "Interactive mockup of appointment booking for Payroll Accountant 1804.",
       },
       { name: "theme-color", content: "#081935" },
     ],

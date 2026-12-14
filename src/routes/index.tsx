@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-import { HubScreen } from "@/screens/web/WebScreens";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: HubScreen,
+  beforeLoad: () => {
+    throw redirect({ href: "/client/preview.html" });
+  },
 });

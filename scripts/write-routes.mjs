@@ -2,6 +2,8 @@
 import fs from "fs";
 import path from "path";
 
+const { staffSide, websitePage } = JSON.parse(fs.readFileSync("src/parts.json", "utf8"));
+
 const C = "@/screens/client/ClientScreens",
   S = "@/screens/staff/StaffScreens",
   A = "@/screens/admin/AdminScreens",
@@ -33,20 +35,32 @@ const routes = [
   ["admin/clients", "/admin/clients", "AdminClients", A],
   ["admin/team", "/admin/team", "AdminTeam", A],
   ["admin/settings", "/admin/settings", "AdminSettings", A],
-];
+].filter(
+  ([file, , , from]) =>
+    (staffSide || (from !== S && from !== A)) && (websitePage || file !== "book"),
+);
+if (!websitePage) fs.rmSync("src/routes/book.tsx", { force: true });
+// With only the client app on, "/" skips the start page and opens the phone frame.
+const onlyClient = !staffSide && !websitePage;
+
+if (!staffSide)
+  for (const d of ["staff", "staff.tsx", "admin", "admin.tsx"])
+    fs.rmSync(path.join("src/routes", d), { recursive: true, force: true });
 
 for (const [file, route, comp, from, kind] of routes) {
   const body =
-    kind === "id"
-      ? `  component: function IdRoute() {\n    const { id } = Route.useParams();\n    return <${comp} key={id} id={id} />;\n  },\n`
-      : kind === "service"
-        ? `  validateSearch: (s: Record<string, unknown>): { service?: string } => ({\n    service: typeof s.service === "string" ? s.service : undefined,\n  }),\n  component: function BookRoute() {\n    const { service } = Route.useSearch();\n    return <${comp} service={service} />;\n  },\n`
-        : `  component: ${comp},\n`;
+    file === "index" && onlyClient
+      ? `  beforeLoad: () => {\n    throw redirect({ href: "/client/preview.html" });\n  },\n`
+      : kind === "id"
+        ? `  component: function IdRoute() {\n    const { id } = Route.useParams();\n    return <${comp} key={id} id={id} />;\n  },\n`
+        : kind === "service"
+          ? `  validateSearch: (s: Record<string, unknown>): { service?: string } => ({\n    service: typeof s.service === "string" ? s.service : undefined,\n  }),\n  component: function BookRoute() {\n    const { service } = Route.useSearch();\n    return <${comp} service={service} />;\n  },\n`
+          : `  component: ${comp},\n`;
   const full = path.join("src/routes", `${file}.tsx`);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(
     full,
-    `import { createFileRoute } from "@tanstack/react-router";\n\nimport { ${comp} } from "${from}";\n\nexport const Route = createFileRoute("${route}")({\n${body}});\n`,
+    `import { createFileRoute${body.includes("redirect(") ? ", redirect" : ""} } from "@tanstack/react-router";\n\n${body.includes(comp) ? `import { ${comp} } from "${from}";\n\n` : ""}export const Route = createFileRoute("${route}")({\n${body}});\n`,
   );
 }
 console.log(`${routes.length} routes written`);

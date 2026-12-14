@@ -2,9 +2,11 @@
 // Run: node scripts/write-previews.mjs
 import fs from "fs";
 
+const { staffSide, websitePage } = JSON.parse(fs.readFileSync("src/parts.json", "utf8"));
+
 const APPS = {
   client: {
-    title: "Client app",
+    title: "Book an appointment",
     lede: "Book, move and cancel appointments, and see what to have ready for each one.",
   },
   staff: {
@@ -17,7 +19,12 @@ const LINKS = [
   ["staff", "/staff/preview.html", "Accountant app"],
   ["admin", "/admin", "Office dashboard"],
   ["book", "/book", "Website booking page"],
-];
+].filter(([k]) => (staffSide || (k !== "staff" && k !== "admin")) && (websitePage || k !== "book"));
+
+const nav = (key) => `  <nav aria-label="Apps">
+    <a href="/"><span class="long">All apps</span><span class="short">All</span></a>
+${LINKS.map(([k, href, t]) => `    <a href="${href}"${k === key ? ' aria-current="page"' : ""}><span class="long">${t}</span><span class="short">${{ client: "Client", staff: "Accountant", admin: "Office", book: "Website" }[k]}</span></a>`).join("\n")}
+  </nav>`;
 
 const page = (key, app) => `<!doctype html>
 <html lang="en">
@@ -74,7 +81,7 @@ const page = (key, app) => `<!doctype html>
 <body>
 <div class="stage">
   <div class="left">
-    <a href="/" aria-label="All apps"><img src="/img/logo.png" alt="Payroll Accountant 1804" /></a>
+    <a href="/" aria-label="Home"><img src="/img/logo.png" alt="Payroll Accountant 1804" /></a>
     <h1>${app.title}</h1>
     <p>${app.lede}</p>
   </div>
@@ -89,10 +96,7 @@ const page = (key, app) => `<!doctype html>
     <iframe id="app" title="${app.title}" src="/${key}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
     <span class="home" aria-hidden="true"></span>
   </div></div></div>
-  <nav aria-label="Apps">
-    <a href="/"><span class="long">All apps</span><span class="short">All</span></a>
-${LINKS.map(([k, href, t]) => `    <a href="${href}"${k === key ? ' aria-current="page"' : ""}><span class="long">${t}</span><span class="short">${{ client: "Client", staff: "Accountant", admin: "Office", book: "Website" }[k]}</span></a>`).join("\n")}
-  </nav>
+${LINKS.length > 1 ? nav(key) : ""}
 </div>
 <script>
   (function () {
@@ -100,7 +104,7 @@ ${LINKS.map(([k, href, t]) => `    <a href="${href}"${k === key ? ' aria-current
     // Shrinks the phone to the visible area; iOS Safari changes that as its toolbars show and hide.
     function scale() {
       var h = vv ? vv.height : innerHeight, w = vv ? vv.width : innerWidth;
-      var k = Math.min(1, (h - (w <= 1080 ? 74 : 32)) / 868, (w - 24) / 414);
+      var k = Math.min(1, (h - (w <= 1080 ? ${LINKS.length > 1 ? 74 : 20} : 32)) / 868, (w - 24) / 414);
       fit.style.setProperty("--k", Math.max(0.3, k).toFixed(3));
     }
     scale();
@@ -134,6 +138,10 @@ ${LINKS.map(([k, href, t]) => `    <a href="${href}"${k === key ? ' aria-current
 `;
 
 for (const [key, app] of Object.entries(APPS)) {
+  if (key === "staff" && !staffSide) {
+    fs.rmSync("public/staff", { recursive: true, force: true });
+    continue;
+  }
   fs.mkdirSync(`public/${key}`, { recursive: true });
   fs.writeFileSync(`public/${key}/preview.html`, page(key, app));
 }

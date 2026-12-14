@@ -2,13 +2,10 @@
 
 | Path | What it is |
 | --- | --- |
-| `/` | Start page |
+| `/` | Opens the phone frame |
 | `/client/preview.html` | Client app in a phone frame (`/client` is the bare app) |
-| `/staff/preview.html` | Accountant app in a phone frame (`/staff` is the bare app) |
-| `/admin` | Office dashboard |
-| `/book` | Public booking page for the website. `/book?service=tax` opens on one service |
 
-All parts share sample data kept in the browser, so a booking made in one shows up in the others.
+Sample data is kept in the browser. Account > Reset sample data restores it.
 Sample dates follow the calendar, so the data starts again each day. Nothing is sent anywhere.
 
 ## Run it
@@ -26,6 +23,12 @@ Import the repository. `vercel.json` sets the framework to TanStack Start and `v
 with the `vercel` preset. Build command `npm run build`, Node 22.x, no environment variables.
 
 `node scripts/write-routes.mjs` and `node scripts/write-previews.mjs` regenerate the route files and framed pages.
+
+## Parts that are switched off
+
+An accountant app, an office dashboard and a public website booking page are built but not part of the site.
+To bring them back, set `staffSide` or `websitePage` to `true` in `src/parts.json` and run the two scripts above.
+With `staffSide` on, bookings wait for approval instead of confirming at once.
 
 ## Where things come from
 

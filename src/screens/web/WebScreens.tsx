@@ -16,17 +16,12 @@ import { Logo, LogoColor } from "@/components/kit";
 import { asset } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 import { OFFICE } from "@/mock/data";
+import parts from "@/parts.json";
 
 /** Start page: choose which part of the mockup to open. */
 export function HubScreen() {
   const { reset } = useStore();
-  const links = [
-    {
-      href: "/client/preview.html",
-      icon: Smartphone,
-      title: "Client app",
-      body: "Small businesses book, move and cancel appointments and see what to have ready.",
-    },
+  const staffSide = [
     {
       href: "/staff/preview.html",
       icon: UserRound,
@@ -39,12 +34,25 @@ export function HubScreen() {
       title: "Office dashboard",
       body: "Every calendar in one view, plus clients, services, the team and booking rules.",
     },
+  ];
+  const links = [
     {
-      href: "/book",
-      icon: CalendarPlus,
-      title: "Website booking page",
-      body: "Where the website's Book an Appointment button goes. No account needed.",
+      href: "/client/preview.html",
+      icon: Smartphone,
+      title: "Client app",
+      body: "Small businesses book, move and cancel appointments and see what to have ready.",
     },
+    ...(parts.staffSide ? staffSide : []),
+    ...(parts.websitePage
+      ? [
+          {
+            href: "/book",
+            icon: CalendarPlus,
+            title: "Website booking page",
+            body: "Where the website's Book an Appointment button goes. No account needed.",
+          },
+        ]
+      : []),
   ];
   return (
     <div className="min-h-dvh bg-navy text-white lg:grid lg:grid-cols-[1.05fr_1fr]">
@@ -55,8 +63,8 @@ export function HubScreen() {
             Payroll help, booked in a minute.
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
-            An interactive mockup of appointment booking for Payroll Accountant 1804. Book as a
-            client, confirm as the accountant and watch it land on the office calendar.
+            An interactive mockup of appointment booking for Payroll Accountant 1804. Pick a
+            service, choose an open time and confirm in a few taps.
           </p>
         </div>
         <div aria-hidden className="mt-12 hidden h-40 items-end gap-3 lg:flex">

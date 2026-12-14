@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#081935" />
-<title>Client app | Payroll Accountant 1804</title>
+<title>Book an appointment | Payroll Accountant 1804</title>
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,8 +53,8 @@
 <body>
 <div class="stage">
   <div class="left">
-    <a href="/" aria-label="All apps"><img src="/img/logo.png" alt="Payroll Accountant 1804" /></a>
-    <h1>Client app</h1>
+    <a href="/" aria-label="Home"><img src="/img/logo.png" alt="Payroll Accountant 1804" /></a>
+    <h1>Book an appointment</h1>
     <p>Book, move and cancel appointments, and see what to have ready for each one.</p>
   </div>
   <div class="fit" id="fit"><div class="device"><div class="screen">
@@ -65,16 +65,10 @@
         <svg width="27" height="13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" fill="currentColor" opacity=".5"/></svg>
       </span>
     </div>
-    <iframe id="app" title="Client app" src="/client" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
+    <iframe id="app" title="Book an appointment" src="/client" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
     <span class="home" aria-hidden="true"></span>
   </div></div></div>
-  <nav aria-label="Apps">
-    <a href="/"><span class="long">All apps</span><span class="short">All</span></a>
-    <a href="/client/preview.html" aria-current="page"><span class="long">Client app</span><span class="short">Client</span></a>
-    <a href="/staff/preview.html"><span class="long">Accountant app</span><span class="short">Accountant</span></a>
-    <a href="/admin"><span class="long">Office dashboard</span><span class="short">Office</span></a>
-    <a href="/book"><span class="long">Website booking page</span><span class="short">Website</span></a>
-  </nav>
+
 </div>
 <script>
   (function () {
@@ -82,7 +76,7 @@
     // Shrinks the phone to the visible area; iOS Safari changes that as its toolbars show and hide.
     function scale() {
       var h = vv ? vv.height : innerHeight, w = vv ? vv.width : innerWidth;
-      var k = Math.min(1, (h - (w <= 1080 ? 74 : 32)) / 868, (w - 24) / 414);
+      var k = Math.min(1, (h - (w <= 1080 ? 20 : 32)) / 868, (w - 24) / 414);
       fit.style.setProperty("--k", Math.max(0.3, k).toFixed(3));
     }
     scale();

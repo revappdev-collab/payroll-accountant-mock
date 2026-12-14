@@ -10,25 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as BookRouteImport } from './routes/book'
 import { Route as ClientRouteImport } from './routes/client'
-import { Route as StaffRouteImport } from './routes/staff'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminAppointmentsRouteImport } from './routes/admin/appointments'
-import { Route as AdminCalendarRouteImport } from './routes/admin/calendar'
-import { Route as AdminClientsRouteImport } from './routes/admin/clients'
-import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
-import { Route as AdminTeamRouteImport } from './routes/admin/team'
 import { Route as ClientIndexRouteImport } from './routes/client/index'
 import { Route as ClientAccountRouteImport } from './routes/client/account'
 import { Route as ClientBookRouteImport } from './routes/client/book'
 import { Route as ClientNotificationsRouteImport } from './routes/client/notifications'
-import { Route as StaffIndexRouteImport } from './routes/staff/index'
-import { Route as StaffIdRouteImport } from './routes/staff/$id'
-import { Route as StaffHoursRouteImport } from './routes/staff/hours'
-import { Route as StaffProfileRouteImport } from './routes/staff/profile'
-import { Route as StaffRequestsRouteImport } from './routes/staff/requests'
 import { Route as ClientAppointmentsIndexRouteImport } from './routes/client/appointments/index'
 import { Route as ClientAppointmentsIdRouteImport } from './routes/client/appointments/$id'
 import { Route as ClientServicesIndexRouteImport } from './routes/client/services/index'
@@ -39,55 +25,10 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookRoute = BookRouteImport.update({
-  id: '/book',
-  path: '/book',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ClientRoute = ClientRouteImport.update({
   id: '/client',
   path: '/client',
   getParentRoute: () => rootRouteImport,
-} as any)
-const StaffRoute = StaffRouteImport.update({
-  id: '/staff',
-  path: '/staff',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAppointmentsRoute = AdminAppointmentsRouteImport.update({
-  id: '/appointments',
-  path: '/appointments',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCalendarRoute = AdminCalendarRouteImport.update({
-  id: '/calendar',
-  path: '/calendar',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminClientsRoute = AdminClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTeamRoute = AdminTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => AdminRoute,
 } as any)
 const ClientIndexRoute = ClientIndexRouteImport.update({
   id: '/',
@@ -108,31 +49,6 @@ const ClientNotificationsRoute = ClientNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
   getParentRoute: () => ClientRoute,
-} as any)
-const StaffIndexRoute = StaffIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffIdRoute = StaffIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffHoursRoute = StaffHoursRouteImport.update({
-  id: '/hours',
-  path: '/hours',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffProfileRoute = StaffProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffRequestsRoute = StaffRequestsRouteImport.update({
-  id: '/requests',
-  path: '/requests',
-  getParentRoute: () => StaffRoute,
 } as any)
 const ClientAppointmentsIndexRoute = ClientAppointmentsIndexRouteImport.update({
   id: '/appointments/',
@@ -157,25 +73,11 @@ const ClientServicesIdRoute = ClientServicesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/book': typeof BookRoute
   '/client': typeof ClientRouteWithChildren
-  '/staff': typeof StaffRouteWithChildren
-  '/admin/appointments': typeof AdminAppointmentsRoute
-  '/admin/calendar': typeof AdminCalendarRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/team': typeof AdminTeamRoute
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
-  '/staff/$id': typeof StaffIdRoute
-  '/staff/hours': typeof StaffHoursRoute
-  '/staff/profile': typeof StaffProfileRoute
-  '/staff/requests': typeof StaffRequestsRoute
-  '/admin/': typeof AdminIndexRoute
   '/client/': typeof ClientIndexRoute
-  '/staff/': typeof StaffIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments/': typeof ClientAppointmentsIndexRoute
@@ -183,22 +85,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/book': typeof BookRoute
-  '/admin/appointments': typeof AdminAppointmentsRoute
-  '/admin/calendar': typeof AdminCalendarRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/team': typeof AdminTeamRoute
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
-  '/staff/$id': typeof StaffIdRoute
-  '/staff/hours': typeof StaffHoursRoute
-  '/staff/profile': typeof StaffProfileRoute
-  '/staff/requests': typeof StaffRequestsRoute
-  '/admin': typeof AdminIndexRoute
   '/client': typeof ClientIndexRoute
-  '/staff': typeof StaffIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments': typeof ClientAppointmentsIndexRoute
@@ -207,25 +97,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/book': typeof BookRoute
   '/client': typeof ClientRouteWithChildren
-  '/staff': typeof StaffRouteWithChildren
-  '/admin/appointments': typeof AdminAppointmentsRoute
-  '/admin/calendar': typeof AdminCalendarRoute
-  '/admin/clients': typeof AdminClientsRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/team': typeof AdminTeamRoute
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
-  '/staff/$id': typeof StaffIdRoute
-  '/staff/hours': typeof StaffHoursRoute
-  '/staff/profile': typeof StaffProfileRoute
-  '/staff/requests': typeof StaffRequestsRoute
-  '/admin/': typeof AdminIndexRoute
   '/client/': typeof ClientIndexRoute
-  '/staff/': typeof StaffIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments/': typeof ClientAppointmentsIndexRoute
@@ -235,25 +111,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
-    | '/book'
     | '/client'
-    | '/staff'
-    | '/admin/appointments'
-    | '/admin/calendar'
-    | '/admin/clients'
-    | '/admin/settings'
-    | '/admin/team'
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
-    | '/staff/$id'
-    | '/staff/hours'
-    | '/staff/profile'
-    | '/staff/requests'
-    | '/admin/'
     | '/client/'
-    | '/staff/'
     | '/client/appointments/$id'
     | '/client/services/$id'
     | '/client/appointments/'
@@ -261,22 +123,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/book'
-    | '/admin/appointments'
-    | '/admin/calendar'
-    | '/admin/clients'
-    | '/admin/settings'
-    | '/admin/team'
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
-    | '/staff/$id'
-    | '/staff/hours'
-    | '/staff/profile'
-    | '/staff/requests'
-    | '/admin'
     | '/client'
-    | '/staff'
     | '/client/appointments/$id'
     | '/client/services/$id'
     | '/client/appointments'
@@ -284,25 +134,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/admin'
-    | '/book'
     | '/client'
-    | '/staff'
-    | '/admin/appointments'
-    | '/admin/calendar'
-    | '/admin/clients'
-    | '/admin/settings'
-    | '/admin/team'
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
-    | '/staff/$id'
-    | '/staff/hours'
-    | '/staff/profile'
-    | '/staff/requests'
-    | '/admin/'
     | '/client/'
-    | '/staff/'
     | '/client/appointments/$id'
     | '/client/services/$id'
     | '/client/appointments/'
@@ -311,10 +147,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRouteWithChildren
-  BookRoute: typeof BookRoute
   ClientRoute: typeof ClientRouteWithChildren
-  StaffRoute: typeof StaffRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -326,75 +159,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book': {
-      id: '/book'
-      path: '/book'
-      fullPath: '/book'
-      preLoaderRoute: typeof BookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/client': {
       id: '/client'
       path: '/client'
       fullPath: '/client'
       preLoaderRoute: typeof ClientRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/staff': {
-      id: '/staff'
-      path: '/staff'
-      fullPath: '/staff'
-      preLoaderRoute: typeof StaffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/appointments': {
-      id: '/admin/appointments'
-      path: '/appointments'
-      fullPath: '/admin/appointments'
-      preLoaderRoute: typeof AdminAppointmentsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/calendar': {
-      id: '/admin/calendar'
-      path: '/calendar'
-      fullPath: '/admin/calendar'
-      preLoaderRoute: typeof AdminCalendarRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/clients': {
-      id: '/admin/clients'
-      path: '/clients'
-      fullPath: '/admin/clients'
-      preLoaderRoute: typeof AdminClientsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/team': {
-      id: '/admin/team'
-      path: '/team'
-      fullPath: '/admin/team'
-      preLoaderRoute: typeof AdminTeamRouteImport
-      parentRoute: typeof AdminRoute
     }
     '/client/': {
       id: '/client/'
@@ -423,41 +193,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/client/notifications'
       preLoaderRoute: typeof ClientNotificationsRouteImport
       parentRoute: typeof ClientRoute
-    }
-    '/staff/': {
-      id: '/staff/'
-      path: '/'
-      fullPath: '/staff/'
-      preLoaderRoute: typeof StaffIndexRouteImport
-      parentRoute: typeof StaffRoute
-    }
-    '/staff/$id': {
-      id: '/staff/$id'
-      path: '/$id'
-      fullPath: '/staff/$id'
-      preLoaderRoute: typeof StaffIdRouteImport
-      parentRoute: typeof StaffRoute
-    }
-    '/staff/hours': {
-      id: '/staff/hours'
-      path: '/hours'
-      fullPath: '/staff/hours'
-      preLoaderRoute: typeof StaffHoursRouteImport
-      parentRoute: typeof StaffRoute
-    }
-    '/staff/profile': {
-      id: '/staff/profile'
-      path: '/profile'
-      fullPath: '/staff/profile'
-      preLoaderRoute: typeof StaffProfileRouteImport
-      parentRoute: typeof StaffRoute
-    }
-    '/staff/requests': {
-      id: '/staff/requests'
-      path: '/requests'
-      fullPath: '/staff/requests'
-      preLoaderRoute: typeof StaffRequestsRouteImport
-      parentRoute: typeof StaffRoute
     }
     '/client/appointments/': {
       id: '/client/appointments/'
@@ -490,26 +225,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AdminRouteChildren {
-  AdminAppointmentsRoute: typeof AdminAppointmentsRoute
-  AdminCalendarRoute: typeof AdminCalendarRoute
-  AdminClientsRoute: typeof AdminClientsRoute
-  AdminSettingsRoute: typeof AdminSettingsRoute
-  AdminTeamRoute: typeof AdminTeamRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminAppointmentsRoute: AdminAppointmentsRoute,
-  AdminCalendarRoute: AdminCalendarRoute,
-  AdminClientsRoute: AdminClientsRoute,
-  AdminSettingsRoute: AdminSettingsRoute,
-  AdminTeamRoute: AdminTeamRoute,
-  AdminIndexRoute: AdminIndexRoute,
-}
-
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
 interface ClientRouteChildren {
   ClientAccountRoute: typeof ClientAccountRoute
   ClientBookRoute: typeof ClientBookRoute
@@ -535,30 +250,9 @@ const ClientRouteChildren: ClientRouteChildren = {
 const ClientRouteWithChildren =
   ClientRoute._addFileChildren(ClientRouteChildren)
 
-interface StaffRouteChildren {
-  StaffIdRoute: typeof StaffIdRoute
-  StaffHoursRoute: typeof StaffHoursRoute
-  StaffProfileRoute: typeof StaffProfileRoute
-  StaffRequestsRoute: typeof StaffRequestsRoute
-  StaffIndexRoute: typeof StaffIndexRoute
-}
-
-const StaffRouteChildren: StaffRouteChildren = {
-  StaffIdRoute: StaffIdRoute,
-  StaffHoursRoute: StaffHoursRoute,
-  StaffProfileRoute: StaffProfileRoute,
-  StaffRequestsRoute: StaffRequestsRoute,
-  StaffIndexRoute: StaffIndexRoute,
-}
-
-const StaffRouteWithChildren = StaffRoute._addFileChildren(StaffRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRouteWithChildren,
-  BookRoute: BookRoute,
   ClientRoute: ClientRouteWithChildren,
-  StaffRoute: StaffRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

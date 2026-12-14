@@ -31,9 +31,11 @@ import type {
   Status,
 } from "@/mock/types";
 
+import parts from "@/parts.json";
+
 import { ZONE, dayName, nowMinutes, parse, time, today } from "./dates";
 
-const KEY = "payroll1804-mock-v3";
+const KEY = "payroll1804-mock-v4";
 
 export type State = {
   seededOn: string;
@@ -60,7 +62,13 @@ const fresh = (): State => {
     notices: seedNotices(Date.now()).map((n) =>
       n.to === "staff" ? { ...n, staffId: ME.staff } : n,
     ),
-    rules: { noticeHours: 2, daysAhead: 30, buffer: 0, autoConfirm: false, cancelHours: 24 },
+    rules: {
+      noticeHours: 2,
+      daysAhead: 30,
+      buffer: 0,
+      autoConfirm: !parts.staffSide,
+      cancelHours: 24,
+    },
     viewAs: ME.staff,
   };
 };

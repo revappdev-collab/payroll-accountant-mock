@@ -613,7 +613,7 @@ export function ClientNotifications() {
 }
 
 export function ClientAccount() {
-  const { client } = useStore();
+  const { client, reset } = useStore();
   const [pref, setPref] = useState({ "Email reminders": true, "Text reminders": true });
   return (
     <Screen header={<Head title="Account" />} footer={<Tabs />}>
@@ -673,13 +673,15 @@ export function ClientAccount() {
             </p>
           </div>
         </section>
-        <a
-          href="/"
-          target="_top"
-          className="flex h-11 items-center justify-center font-semibold text-soft"
+        <button
+          onClick={() => {
+            reset();
+            toast.success("Sample data restored");
+          }}
+          className="flex h-11 w-full items-center justify-center font-semibold text-soft"
         >
-          Back to all apps
-        </a>
+          Reset sample data
+        </button>
       </div>
     </Screen>
   );
