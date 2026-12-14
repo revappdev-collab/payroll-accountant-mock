@@ -92,8 +92,38 @@
 .sheet-up {
   animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+/* Splash: the logo's bars and arrow rise first, then the name is drawn left to right. */
+@keyframes mark-rise {
+  from {
+    clip-path: inset(100% 69% 0 0);
+  }
+}
+@keyframes name-draw {
+  from {
+    clip-path: inset(0 100% 0 31%);
+  }
+}
+.splash-mark {
+  clip-path: inset(0 69% 0 0);
+  animation: mark-rise 0.8s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash-name {
+  clip-path: inset(0 0 0 31%);
+  animation: name-draw 0.7s 0.75s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes bar-grow {
+  from {
+    height: 10px;
+  }
+}
+.bar-grow {
+  animation: bar-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .sheet-up {
+  .sheet-up,
+  .splash-mark,
+  .splash-name,
+  .bar-grow {
     animation: none;
   }
   .bar {

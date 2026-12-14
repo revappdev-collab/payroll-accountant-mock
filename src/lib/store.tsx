@@ -8,10 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
-import { asset } from "@/lib/utils";
 import {
   ME,
-  OFFICE,
   seedAppointments,
   seedBlocks,
   seedClients,
@@ -35,7 +33,7 @@ import parts from "@/parts.json";
 
 import { ZONE, dayName, nowMinutes, parse, time, today } from "./dates";
 
-const KEY = "payroll1804-mock-v4";
+const KEY = "payroll1804-mock-v5";
 
 export type State = {
   seededOn: string;
@@ -48,6 +46,8 @@ export type State = {
   rules: Rules;
   /** The accountant whose app is being shown. */
   viewAs: string;
+  /** The client who is signed in. */
+  clientId: string;
 };
 
 const fresh = (): State => {
@@ -60,7 +60,7 @@ const fresh = (): State => {
     appts: seedAppointments(t),
     blocks: seedBlocks(t),
     notices: seedNotices(Date.now()).map((n) =>
-      n.to === "staff" ? { ...n, staffId: ME.staff } : n,
+      n.to === "staff" ? { ...n, staffId: ME.staff } : { ...n, clientId: ME.client },
     ),
     rules: {
       noticeHours: 2,
@@ -70,6 +70,7 @@ const fresh = (): State => {
       cancelHours: 24,
     },
     viewAs: ME.staff,
+    clientId: ME.client,
   };
 };
 
@@ -144,6 +145,9 @@ type Ctx = {
   reschedule: (id: string, date: string, start: number, staffId: string) => void;
   setStatus: (id: string, status: Status) => void;
   patch: (id: string, p: Partial<Appointment>) => void;
+  /** Signs in by email. Returns false if no client uses it. */
+  signIn: (email: string) => boolean;
+  signUp: (c: Omit<Client, "id" | "schedule" | "isNew">) => void;
   reset: () => void;
 };
 
@@ -216,9 +220,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       service,
       person,
       clientOf,
-      client: clientOf(ME.client),
+      client: clientOf(state.clientId),
       me: person(state.viewAs),
-      book: (i, clientId = ME.client, newClient) => {
+      book: (i, clientId = state.clientId, newClient) => {
         const slot = openSlots(state, i).find((x) => x.start === i.start);
         if (!slot) return null;
         const sv = service(i.serviceId);
@@ -245,16 +249,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
           clients: newClient ? [...s.clients, newClient] : s.clients,
           appts: [...s.appts, appt],
           notices: [
-            ...(clientId === ME.client
-              ? [
-                  note(
-                    "client",
-                    status === "confirmed" ? "Appointment confirmed" : "Request sent",
-                    `${sv.name}, ${when} with ${who.name}.`,
-                    id,
-                  ),
-                ]
-              : []),
+            ...[
+              {
+                ...note(
+                  "client",
+                  status === "confirmed" ? "Appointment confirmed" : "Request sent",
+                  `${sv.name}, ${when} with ${who.name}.`,
+                  id,
+                ),
+                clientId,
+              },
+            ],
             note(
               "staff",
               `${status === "confirmed" ? "New booking" : "New request"}: ${(newClient ?? clientOf(clientId)).business}`,
@@ -274,16 +279,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ...s,
             appts: s.appts.map((x) => (x.id === id ? { ...x, date, start, staffId } : x)),
             notices: [
-              ...(a.clientId === ME.client
-                ? [
-                    note(
-                      "client",
-                      "Appointment moved",
-                      `New time: ${dayName(date)} at ${time(start)}.`,
-                      id,
-                    ),
-                  ]
-                : []),
+              {
+                ...note(
+                  "client",
+                  "Appointment moved",
+                  `New time: ${dayName(date)} at ${time(start)}.`,
+                  id,
+                ),
+                clientId: a.clientId,
+              },
               note(
                 "staff",
                 `Moved: ${clientOf(a.clientId).business}`,
@@ -301,20 +305,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
           if (!a || a.status === status) return s;
           const when = `${dayName(a.date)} at ${time(a.start)}`;
           const add: Notice[] = [];
-          if (a.clientId === ME.client && status === "confirmed")
-            add.push(
-              note("client", "Appointment confirmed", `${service(a.serviceId).name}, ${when}.`, id),
-            );
+          if (status === "confirmed")
+            add.push({
+              ...note(
+                "client",
+                "Appointment confirmed",
+                `${service(a.serviceId).name}, ${when}.`,
+                id,
+              ),
+              clientId: a.clientId,
+            });
           if (status === "cancelled") {
-            if (a.clientId === ME.client)
-              add.push(
-                note(
-                  "client",
-                  "Appointment cancelled",
-                  `${service(a.serviceId).name}, ${when}.`,
-                  id,
-                ),
-              );
+            add.push({
+              ...note(
+                "client",
+                "Appointment cancelled",
+                `${service(a.serviceId).name}, ${when}.`,
+                id,
+              ),
+              clientId: a.clientId,
+            });
             add.push(
               note(
                 "staff",
@@ -333,16 +343,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }),
       patch: (id, p) =>
         set((s) => ({ ...s, appts: s.appts.map((x) => (x.id === id ? { ...x, ...p } : x)) })),
+      signIn: (email) => {
+        const c = state.clients.find((x) => x.email.toLowerCase() === email.trim().toLowerCase());
+        if (c) set((s) => ({ ...s, clientId: c.id }));
+        return !!c;
+      },
+      signUp: (c) => {
+        const id = `c${Date.now()}`;
+        set((s) => ({
+          ...s,
+          clients: [...s.clients, { ...c, id, schedule: "Not given", isNew: true }],
+          clientId: id,
+          notices: [
+            {
+              ...note("client", "Welcome", "Book your first appointment whenever you're ready."),
+              clientId: id,
+            },
+            ...s.notices,
+          ],
+        }));
+      },
       reset: () => setState(fresh()),
     };
   }, [state, set]);
 
   if (!value)
-    return (
-      <div className="grid min-h-dvh place-items-center bg-navy">
-        <img src={asset("/img/logo.png")} alt={OFFICE.name} className="w-64" />
-      </div>
-    );
+    // Plain navy, so it runs straight into the splash screen.
+    return <div className="min-h-dvh bg-navy" />;
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 

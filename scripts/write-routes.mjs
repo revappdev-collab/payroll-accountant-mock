@@ -5,6 +5,7 @@ import path from "path";
 const { staffSide, websitePage } = JSON.parse(fs.readFileSync("src/parts.json", "utf8"));
 
 const C = "@/screens/client/ClientScreens",
+  I = "@/screens/client/IntroScreens",
   S = "@/screens/staff/StaffScreens",
   A = "@/screens/admin/AdminScreens",
   W = "@/screens/web/WebScreens";
@@ -14,6 +15,9 @@ const routes = [
   ["index", "/", "HubScreen", W],
   ["book", "/book", "BookPage", W, "service"],
   ["client", "/client", "ClientLayout", C],
+  ["client/welcome", "/client/welcome", "Welcome", I],
+  ["client/sign-in", "/client/sign-in", "SignIn", I],
+  ["client/sign-up", "/client/sign-up", "SignUp", I],
   ["client/index", "/client/", "ClientHome", C],
   ["client/book", "/client/book", "ClientBook", C, "service"],
   ["client/appointments/index", "/client/appointments/", "ClientAppointments", C],

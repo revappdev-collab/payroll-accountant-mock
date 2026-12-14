@@ -5,6 +5,9 @@
 | `/` | Opens the phone frame |
 | `/client/preview.html` | Client app in a phone frame (`/client` is the bare app) |
 
+The phone frame opens with the splash, onboarding and sign-in screens, then home. Sign-in is filled in with a sample
+client; nothing is checked or sent. `/client` skips straight to home.
+
 Sample data is kept in the browser. Account > Reset sample data restores it.
 Sample dates follow the calendar, so the data starts again each day. Nothing is sent anywhere.
 

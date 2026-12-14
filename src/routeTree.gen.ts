@@ -15,6 +15,9 @@ import { Route as ClientIndexRouteImport } from './routes/client/index'
 import { Route as ClientAccountRouteImport } from './routes/client/account'
 import { Route as ClientBookRouteImport } from './routes/client/book'
 import { Route as ClientNotificationsRouteImport } from './routes/client/notifications'
+import { Route as ClientSignInRouteImport } from './routes/client/sign-in'
+import { Route as ClientSignUpRouteImport } from './routes/client/sign-up'
+import { Route as ClientWelcomeRouteImport } from './routes/client/welcome'
 import { Route as ClientAppointmentsIndexRouteImport } from './routes/client/appointments/index'
 import { Route as ClientAppointmentsIdRouteImport } from './routes/client/appointments/$id'
 import { Route as ClientServicesIndexRouteImport } from './routes/client/services/index'
@@ -50,6 +53,21 @@ const ClientNotificationsRoute = ClientNotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => ClientRoute,
 } as any)
+const ClientSignInRoute = ClientSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientSignUpRoute = ClientSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientWelcomeRoute = ClientWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => ClientRoute,
+} as any)
 const ClientAppointmentsIndexRoute = ClientAppointmentsIndexRouteImport.update({
   id: '/appointments/',
   path: '/appointments/',
@@ -77,6 +95,9 @@ export interface FileRoutesByFullPath {
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
+  '/client/sign-in': typeof ClientSignInRoute
+  '/client/sign-up': typeof ClientSignUpRoute
+  '/client/welcome': typeof ClientWelcomeRoute
   '/client/': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
@@ -88,6 +109,9 @@ export interface FileRoutesByTo {
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
+  '/client/sign-in': typeof ClientSignInRoute
+  '/client/sign-up': typeof ClientSignUpRoute
+  '/client/welcome': typeof ClientWelcomeRoute
   '/client': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
@@ -101,6 +125,9 @@ export interface FileRoutesById {
   '/client/account': typeof ClientAccountRoute
   '/client/book': typeof ClientBookRoute
   '/client/notifications': typeof ClientNotificationsRoute
+  '/client/sign-in': typeof ClientSignInRoute
+  '/client/sign-up': typeof ClientSignUpRoute
+  '/client/welcome': typeof ClientWelcomeRoute
   '/client/': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
@@ -115,6 +142,9 @@ export interface FileRouteTypes {
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
+    | '/client/sign-in'
+    | '/client/sign-up'
+    | '/client/welcome'
     | '/client/'
     | '/client/appointments/$id'
     | '/client/services/$id'
@@ -126,6 +156,9 @@ export interface FileRouteTypes {
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
+    | '/client/sign-in'
+    | '/client/sign-up'
+    | '/client/welcome'
     | '/client'
     | '/client/appointments/$id'
     | '/client/services/$id'
@@ -138,6 +171,9 @@ export interface FileRouteTypes {
     | '/client/account'
     | '/client/book'
     | '/client/notifications'
+    | '/client/sign-in'
+    | '/client/sign-up'
+    | '/client/welcome'
     | '/client/'
     | '/client/appointments/$id'
     | '/client/services/$id'
@@ -194,6 +230,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientNotificationsRouteImport
       parentRoute: typeof ClientRoute
     }
+    '/client/sign-in': {
+      id: '/client/sign-in'
+      path: '/sign-in'
+      fullPath: '/client/sign-in'
+      preLoaderRoute: typeof ClientSignInRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/sign-up': {
+      id: '/client/sign-up'
+      path: '/sign-up'
+      fullPath: '/client/sign-up'
+      preLoaderRoute: typeof ClientSignUpRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/welcome': {
+      id: '/client/welcome'
+      path: '/welcome'
+      fullPath: '/client/welcome'
+      preLoaderRoute: typeof ClientWelcomeRouteImport
+      parentRoute: typeof ClientRoute
+    }
     '/client/appointments/': {
       id: '/client/appointments/'
       path: '/appointments'
@@ -229,6 +286,9 @@ interface ClientRouteChildren {
   ClientAccountRoute: typeof ClientAccountRoute
   ClientBookRoute: typeof ClientBookRoute
   ClientNotificationsRoute: typeof ClientNotificationsRoute
+  ClientSignInRoute: typeof ClientSignInRoute
+  ClientSignUpRoute: typeof ClientSignUpRoute
+  ClientWelcomeRoute: typeof ClientWelcomeRoute
   ClientIndexRoute: typeof ClientIndexRoute
   ClientAppointmentsIdRoute: typeof ClientAppointmentsIdRoute
   ClientServicesIdRoute: typeof ClientServicesIdRoute
@@ -240,6 +300,9 @@ const ClientRouteChildren: ClientRouteChildren = {
   ClientAccountRoute: ClientAccountRoute,
   ClientBookRoute: ClientBookRoute,
   ClientNotificationsRoute: ClientNotificationsRoute,
+  ClientSignInRoute: ClientSignInRoute,
+  ClientSignUpRoute: ClientSignUpRoute,
+  ClientWelcomeRoute: ClientWelcomeRoute,
   ClientIndexRoute: ClientIndexRoute,
   ClientAppointmentsIdRoute: ClientAppointmentsIdRoute,
   ClientServicesIdRoute: ClientServicesIdRoute,

@@ -6,10 +6,12 @@ const { staffSide, websitePage } = JSON.parse(fs.readFileSync("src/parts.json", 
 
 const APPS = {
   client: {
+    start: "/client/welcome",
     title: "Book an appointment",
     lede: "Book, move and cancel appointments, and see what to have ready for each one.",
   },
   staff: {
+    start: "/staff",
     title: "Accountant app",
     lede: "Daily schedule, booking requests, meeting summaries and working hours.",
   },
@@ -93,7 +95,7 @@ const page = (key, app) => `<!doctype html>
         <svg width="27" height="13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" fill="currentColor" opacity=".5"/></svg>
       </span>
     </div>
-    <iframe id="app" title="${app.title}" src="/${key}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
+    <iframe id="app" title="${app.title}" src="${app.start}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
     <span class="home" aria-hidden="true"></span>
   </div></div></div>
 ${LINKS.length > 1 ? nav(key) : ""}

@@ -93,7 +93,7 @@ export function ClientHome() {
   const { upcoming, past } = useMine();
   const navigate = useNavigate();
   const next = upcoming[0];
-  const unread = state.notices.some((n) => n.to === "client" && !n.read);
+  const unread = state.notices.some((n) => n.clientId === client.id && !n.read);
   const again = past.find((a) => a.status === "completed");
   const sv = next && service(next.serviceId);
 
@@ -579,19 +579,19 @@ export function ClientService({ id }: { id: string }) {
 }
 
 export function ClientNotifications() {
-  const { state, set } = useStore();
-  const list = state.notices.filter((n) => n.to === "client");
+  const { state, set, client } = useStore();
+  const list = state.notices.filter((n) => n.clientId === client.id);
   useEffect(() => {
     const t = setTimeout(
       () =>
         set((s) => ({
           ...s,
-          notices: s.notices.map((n) => (n.to === "client" ? { ...n, read: true } : n)),
+          notices: s.notices.map((n) => (n.clientId === client.id ? { ...n, read: true } : n)),
         })),
       1200,
     );
     return () => clearTimeout(t);
-  }, [set]);
+  }, [set, client.id]);
   return (
     <Screen header={<TopBar title="Notifications" />}>
       <ul className="divide-y bg-paper">
@@ -614,6 +614,7 @@ export function ClientNotifications() {
 
 export function ClientAccount() {
   const { client, reset } = useStore();
+  const navigate = useNavigate();
   const [pref, setPref] = useState({ "Email reminders": true, "Text reminders": true });
   return (
     <Screen header={<Head title="Account" />} footer={<Tabs />}>
@@ -673,15 +674,26 @@ export function ClientAccount() {
             </p>
           </div>
         </section>
-        <button
-          onClick={() => {
-            reset();
-            toast.success("Sample data restored");
-          }}
-          className="flex h-11 w-full items-center justify-center font-semibold text-soft"
-        >
-          Reset sample data
-        </button>
+        <Btn full size="lg" variant="outline" onClick={() => navigate({ to: "/client/sign-in" })}>
+          Sign out
+        </Btn>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={() => navigate({ to: "/client/welcome" })}
+            className="h-11 font-semibold text-soft"
+          >
+            Replay intro
+          </button>
+          <button
+            onClick={() => {
+              reset();
+              toast.success("Sample data restored");
+            }}
+            className="h-11 font-semibold text-soft"
+          >
+            Reset sample data
+          </button>
+        </div>
       </div>
     </Screen>
   );

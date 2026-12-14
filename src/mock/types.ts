@@ -73,6 +73,7 @@ export type Notice = {
   read: boolean;
   apptId?: string;
   /** Which accountant a "staff" notice is for. */ staffId?: string;
+  /** Which client a "client" notice is for. */ clientId?: string;
 };
 
 export type Rules = {
