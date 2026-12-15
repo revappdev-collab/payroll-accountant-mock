@@ -13,6 +13,7 @@ import {
   seedAppointments,
   seedBlocks,
   seedClients,
+  seedMessages,
   seedNotices,
   seedServices,
   seedStaff,
@@ -21,6 +22,7 @@ import type {
   Appointment,
   Block,
   Client,
+  Message,
   Mode,
   Notice,
   Rules,
@@ -33,7 +35,7 @@ import parts from "@/parts.json";
 
 import { ZONE, dayName, nowMinutes, parse, time, today } from "./dates";
 
-const KEY = "payroll1804-mock-v5";
+const KEY = "payroll1804-mock-v6";
 
 export type State = {
   seededOn: string;
@@ -43,6 +45,7 @@ export type State = {
   appts: Appointment[];
   blocks: Block[];
   notices: Notice[];
+  messages: Message[];
   rules: Rules;
   /** The accountant whose app is being shown. */
   viewAs: string;
@@ -62,6 +65,7 @@ const fresh = (): State => {
     notices: seedNotices(Date.now()).map((n) =>
       n.to === "staff" ? { ...n, staffId: ME.staff } : { ...n, clientId: ME.client },
     ),
+    messages: seedMessages(Date.now()),
     rules: {
       noticeHours: 2,
       daysAhead: 30,
@@ -148,6 +152,12 @@ type Ctx = {
   /** Signs in by email. Returns false if no client uses it. */
   signIn: (email: string) => boolean;
   signUp: (c: Omit<Client, "id" | "schedule" | "isNew">) => void;
+  /** Sends a chat message; the accountant answers a moment later. */
+  send: (staffId: string, text: string, file?: Message["file"]) => void;
+  /** Marks an accountant's messages to the signed-in client as read. */
+  readChat: (staffId: string) => void;
+  /** Accountants currently typing a reply. */
+  typing: string[];
   reset: () => void;
 };
 
@@ -172,6 +182,7 @@ const note = (
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State | null>(null);
+  const [typing, setTyping] = useState<string[]>([]);
 
   // Everything lives in the browser so the three surfaces share one set of data.
   useEffect(() => {
@@ -363,9 +374,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ],
         }));
       },
+      send: (staffId, text, file) => {
+        const clientId = state.clientId;
+        const msg = (from: Message["from"], body: string, f?: Message["file"]): Message => ({
+          id: `m${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
+          clientId,
+          staffId,
+          from,
+          text: body,
+          file: f,
+          at: Date.now(),
+          read: from === "client",
+        });
+        set((s) => ({ ...s, messages: [...s.messages, msg("client", text, file)] }));
+        const first = clientOf(clientId).contact.split(" ")[0];
+        // The accountant "reads" it, types for a moment, then answers.
+        setTimeout(() => setTyping((t) => [...new Set([...t, staffId])]), 900);
+        setTimeout(() => {
+          setTyping((t) => t.filter((x) => x !== staffId));
+          set((s) => ({ ...s, messages: [...s.messages, msg("staff", reply(text, file, first))] }));
+        }, 3200);
+      },
+      readChat: (staffId) =>
+        set((s) =>
+          s.messages.some((m) => m.clientId === s.clientId && m.staffId === staffId && !m.read)
+            ? {
+                ...s,
+                messages: s.messages.map((m) =>
+                  m.clientId === s.clientId && m.staffId === staffId ? { ...m, read: true } : m,
+                ),
+              }
+            : s,
+        ),
+      typing,
       reset: () => setState(fresh()),
     };
-  }, [state, set]);
+  }, [state, set, typing]);
 
   if (!value)
     // Plain navy, so it runs straight into the splash screen.
@@ -377,6 +421,18 @@ export function useStore() {
   const c = useContext(StoreContext);
   if (!c) throw new Error("useStore must be used inside <AppProvider>");
   return c;
+}
+
+/** A canned answer, so the chat feels alive in the demo. */
+function reply(text: string, file: Message["file"] | undefined, first: string) {
+  const t = text.toLowerCase();
+  if (file) return `Thanks ${first}, I've got ${file.name}. I'll look through it before we talk.`;
+  if (/\b(move|resched|cancel|change the time)/.test(t))
+    return "You can move or cancel from the appointment itself, up to 24 hours before. Inside 24 hours, just call us at 347-998-5900.";
+  if (/\b(price|cost|fee|charge|quote)/.test(t))
+    return "Happy to talk through pricing. It depends on your team size and pay schedule, so let's cover it on a quick consultation.";
+  if (/\b(thanks|thank you|great|perfect)\b/.test(t)) return `You're welcome, ${first}!`;
+  return `Thanks ${first}, I'll look into this and get back to you shortly.`;
 }
 
 /** Saves a calendar file for one appointment. */

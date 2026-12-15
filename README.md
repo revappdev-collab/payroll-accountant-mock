@@ -8,6 +8,8 @@
 The phone frame opens with the splash, onboarding and sign-in screens, then home. Sign-in is filled in with a sample
 client; nothing is checked or sent. `/client` skips straight to home.
 
+The Chat tab lets the client message each accountant, send a question or attach a file (only its name is kept). Accountants answer with a short sample reply after a few seconds. An appointment's Message button opens a chat with that accountant.
+
 Sample data is kept in the browser. Account > Reset sample data restores it.
 Sample dates follow the calendar, so the data starts again each day. Nothing is sent anywhere.
 

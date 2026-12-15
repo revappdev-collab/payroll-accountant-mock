@@ -4,6 +4,7 @@ import type {
   Block,
   Client,
   DayHours,
+  Message,
   Mode,
   Notice,
   Service,
@@ -393,3 +394,42 @@ export const seedNotices = (now: number): Notice[] => [
     read: false,
   },
 ];
+
+/** Tess's chat with Nadia about her upcoming Payroll Reports call. */
+export const seedMessages = (now: number): Message[] => {
+  const m = (
+    n: number,
+    from: Message["from"],
+    hoursAgo: number,
+    text: string,
+    file?: Message["file"],
+  ): Message => ({
+    id: `m${n}`,
+    clientId: ME.client,
+    staffId: "s1",
+    from,
+    text,
+    file,
+    at: now - hoursAgo * 3600e3,
+    read: from === "client" || hoursAgo > 5,
+  });
+  return [
+    m(
+      1,
+      "staff",
+      50,
+      "Hi Tess, thanks for booking the Payroll Reports call. Could you send me the cash requirement report from your last pay period before we meet?",
+    ),
+    m(2, "client", 27, "Sure. The total looks about $1,200 higher than usual and I can't see why."),
+    m(3, "client", 26.9, "Here it is.", {
+      name: "Cash requirement - last period.pdf",
+      size: 184_000,
+    }),
+    m(
+      4,
+      "staff",
+      3,
+      "Got it, thank you. I can already see two overtime entries that were counted twice. We'll go through the fix together on the call.",
+    ),
+  ];
+};

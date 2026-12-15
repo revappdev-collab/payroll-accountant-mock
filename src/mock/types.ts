@@ -83,3 +83,16 @@ export type Rules = {
   autoConfirm: boolean;
   cancelHours: number;
 };
+
+/** One chat message between a client and an accountant. */
+export type Message = {
+  id: string;
+  clientId: string;
+  staffId: string;
+  from: "client" | "staff";
+  text: string;
+  /** A file the client attached; only its name and size are kept. */
+  file?: { name: string; size: number };
+  at: number;
+  read: boolean;
+};

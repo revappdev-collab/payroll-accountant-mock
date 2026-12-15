@@ -20,6 +20,8 @@ import { Route as ClientSignUpRouteImport } from './routes/client/sign-up'
 import { Route as ClientWelcomeRouteImport } from './routes/client/welcome'
 import { Route as ClientAppointmentsIndexRouteImport } from './routes/client/appointments/index'
 import { Route as ClientAppointmentsIdRouteImport } from './routes/client/appointments/$id'
+import { Route as ClientChatIndexRouteImport } from './routes/client/chat/index'
+import { Route as ClientChatIdRouteImport } from './routes/client/chat/$id'
 import { Route as ClientServicesIndexRouteImport } from './routes/client/services/index'
 import { Route as ClientServicesIdRouteImport } from './routes/client/services/$id'
 
@@ -78,6 +80,16 @@ const ClientAppointmentsIdRoute = ClientAppointmentsIdRouteImport.update({
   path: '/appointments/$id',
   getParentRoute: () => ClientRoute,
 } as any)
+const ClientChatIndexRoute = ClientChatIndexRouteImport.update({
+  id: '/chat/',
+  path: '/chat/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientChatIdRoute = ClientChatIdRouteImport.update({
+  id: '/chat/$id',
+  path: '/chat/$id',
+  getParentRoute: () => ClientRoute,
+} as any)
 const ClientServicesIndexRoute = ClientServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -100,8 +112,10 @@ export interface FileRoutesByFullPath {
   '/client/welcome': typeof ClientWelcomeRoute
   '/client/': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
+  '/client/chat/$id': typeof ClientChatIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments/': typeof ClientAppointmentsIndexRoute
+  '/client/chat/': typeof ClientChatIndexRoute
   '/client/services/': typeof ClientServicesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -114,8 +128,10 @@ export interface FileRoutesByTo {
   '/client/welcome': typeof ClientWelcomeRoute
   '/client': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
+  '/client/chat/$id': typeof ClientChatIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments': typeof ClientAppointmentsIndexRoute
+  '/client/chat': typeof ClientChatIndexRoute
   '/client/services': typeof ClientServicesIndexRoute
 }
 export interface FileRoutesById {
@@ -130,8 +146,10 @@ export interface FileRoutesById {
   '/client/welcome': typeof ClientWelcomeRoute
   '/client/': typeof ClientIndexRoute
   '/client/appointments/$id': typeof ClientAppointmentsIdRoute
+  '/client/chat/$id': typeof ClientChatIdRoute
   '/client/services/$id': typeof ClientServicesIdRoute
   '/client/appointments/': typeof ClientAppointmentsIndexRoute
+  '/client/chat/': typeof ClientChatIndexRoute
   '/client/services/': typeof ClientServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -147,8 +165,10 @@ export interface FileRouteTypes {
     | '/client/welcome'
     | '/client/'
     | '/client/appointments/$id'
+    | '/client/chat/$id'
     | '/client/services/$id'
     | '/client/appointments/'
+    | '/client/chat/'
     | '/client/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -161,8 +181,10 @@ export interface FileRouteTypes {
     | '/client/welcome'
     | '/client'
     | '/client/appointments/$id'
+    | '/client/chat/$id'
     | '/client/services/$id'
     | '/client/appointments'
+    | '/client/chat'
     | '/client/services'
   id:
     | '__root__'
@@ -176,8 +198,10 @@ export interface FileRouteTypes {
     | '/client/welcome'
     | '/client/'
     | '/client/appointments/$id'
+    | '/client/chat/$id'
     | '/client/services/$id'
     | '/client/appointments/'
+    | '/client/chat/'
     | '/client/services/'
   fileRoutesById: FileRoutesById
 }
@@ -265,6 +289,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientAppointmentsIdRouteImport
       parentRoute: typeof ClientRoute
     }
+    '/client/chat/': {
+      id: '/client/chat/'
+      path: '/chat'
+      fullPath: '/client/chat/'
+      preLoaderRoute: typeof ClientChatIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/chat/$id': {
+      id: '/client/chat/$id'
+      path: '/chat/$id'
+      fullPath: '/client/chat/$id'
+      preLoaderRoute: typeof ClientChatIdRouteImport
+      parentRoute: typeof ClientRoute
+    }
     '/client/services/': {
       id: '/client/services/'
       path: '/services'
@@ -291,8 +329,10 @@ interface ClientRouteChildren {
   ClientWelcomeRoute: typeof ClientWelcomeRoute
   ClientIndexRoute: typeof ClientIndexRoute
   ClientAppointmentsIdRoute: typeof ClientAppointmentsIdRoute
+  ClientChatIdRoute: typeof ClientChatIdRoute
   ClientServicesIdRoute: typeof ClientServicesIdRoute
   ClientAppointmentsIndexRoute: typeof ClientAppointmentsIndexRoute
+  ClientChatIndexRoute: typeof ClientChatIndexRoute
   ClientServicesIndexRoute: typeof ClientServicesIndexRoute
 }
 
@@ -305,8 +345,10 @@ const ClientRouteChildren: ClientRouteChildren = {
   ClientWelcomeRoute: ClientWelcomeRoute,
   ClientIndexRoute: ClientIndexRoute,
   ClientAppointmentsIdRoute: ClientAppointmentsIdRoute,
+  ClientChatIdRoute: ClientChatIdRoute,
   ClientServicesIdRoute: ClientServicesIdRoute,
   ClientAppointmentsIndexRoute: ClientAppointmentsIndexRoute,
+  ClientChatIndexRoute: ClientChatIndexRoute,
   ClientServicesIndexRoute: ClientServicesIndexRoute,
 }
 

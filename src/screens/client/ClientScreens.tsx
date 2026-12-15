@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Home,
   ListChecks,
+  MessageCircle,
   Clock,
   MapPin,
   Phone,
@@ -25,22 +26,28 @@ import { asset, cn } from "@/lib/utils";
 import { MODES, OFFICE } from "@/mock/data";
 import type { Appointment } from "@/mock/types";
 
+import { useChats } from "./ChatScreens";
+
 export const ClientLayout = () => (
   <AppFrame>
     <Outlet />
   </AppFrame>
 );
 
-const Tabs = () => (
-  <TabBar
-    tabs={[
-      { to: "/client", label: "Home", icon: Home, exact: true },
-      { to: "/client/appointments", label: "Appointments", icon: CalendarDays },
-      { to: "/client/services", label: "Services", icon: ListChecks },
-      { to: "/client/account", label: "Account", icon: UserRound },
-    ]}
-  />
-);
+export function Tabs() {
+  const { unread } = useChats();
+  return (
+    <TabBar
+      tabs={[
+        { to: "/client", label: "Home", icon: Home, exact: true },
+        { to: "/client/appointments", label: "Appointments", icon: CalendarDays },
+        { to: "/client/chat", label: "Chat", icon: MessageCircle, badge: unread },
+        { to: "/client/services", label: "Services", icon: ListChecks },
+        { to: "/client/account", label: "Account", icon: UserRound },
+      ]}
+    />
+  );
+}
 
 const useMine = () => {
   const { state, client } = useStore();
@@ -314,10 +321,17 @@ export function ClientAppointment({ id }: { id: string }) {
         <div className="divide-y rounded-xl border bg-paper text-sm">
           <div className="flex items-center gap-3 p-3.5">
             <Avatar person={p} />
-            <span>
+            <span className="min-w-0 flex-1">
               <b className="block">{p.name}</b>
               <span className="text-soft">{p.role}</span>
             </span>
+            <Link
+              to="/client/chat/$id"
+              params={{ id: p.id }}
+              className="flex h-10 items-center gap-1.5 rounded-lg bg-cyan-tint px-3 font-semibold text-cyan-deep"
+            >
+              <MessageCircle className="size-4" /> Message
+            </Link>
           </div>
           <div className="flex items-center gap-3 p-3.5">
             <span className="grid size-10 place-items-center rounded-lg bg-cyan-tint text-cyan-deep">

@@ -6,6 +6,7 @@ const { staffSide, websitePage } = JSON.parse(fs.readFileSync("src/parts.json", 
 
 const C = "@/screens/client/ClientScreens",
   I = "@/screens/client/IntroScreens",
+  H = "@/screens/client/ChatScreens",
   S = "@/screens/staff/StaffScreens",
   A = "@/screens/admin/AdminScreens",
   W = "@/screens/web/WebScreens";
@@ -24,6 +25,8 @@ const routes = [
   ["client/appointments/$id", "/client/appointments/$id", "ClientAppointment", C, "id"],
   ["client/services/index", "/client/services/", "ClientServices", C],
   ["client/services/$id", "/client/services/$id", "ClientService", C, "id"],
+  ["client/chat/index", "/client/chat/", "ClientChats", H],
+  ["client/chat/$id", "/client/chat/$id", "ClientChat", H, "id"],
   ["client/notifications", "/client/notifications", "ClientNotifications", C],
   ["client/account", "/client/account", "ClientAccount", C],
   ["staff", "/staff", "StaffLayout", S],
